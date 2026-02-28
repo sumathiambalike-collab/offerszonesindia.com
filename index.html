@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OFFERS ZONE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #ff4d4d;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      padding: 20px;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      box-shadow: 0 0 5px gray;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>OFFERS ZONE</header>
+
+<div class="container">
+
+  <!-- Role Selection -->
+  <div id="roleSelection">
+    <h3>Select Your Role</h3>
+    <button onclick="showBroker()">Broker</button>
+    <button onclick="showPublic()">Public</button>
+  </div>
+
+  <!-- Broker Section -->
+  <div id="brokerSection" class="hidden">
+    <h3>Add Offer</h3>
+
+    <input type="text" id="shopName" placeholder="Shop / Brand Name">
+    <input type="text" id="website" placeholder="Shop Website (Optional)">
+    <input type="text" id="contact" placeholder="Contact Number">
+    <input type="email" id="email" placeholder="Shop Email">
+    <input type="text" id="location" placeholder="Shop Location">
+    <textarea id="offer" placeholder="Discount / Offer Details"></textarea>
+    <label>Start Date</label>
+    <input type="date" id="startDate">
+    <label>End Date</label>
+    <input type="date" id="endDate">
+
+    <button onclick="addOffer()">Publish Offer</button>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <!-- Public Section -->
+  <div id="publicSection" class="hidden">
+    <h3>Available Offers</h3>
+    <div id="offersList"></div>
+    <button onclick="goBack()">Back</button>
+  </div>
+
+</div>
+
+<script>
+
+let offers = [];
+
+function showBroker() {
+  document.getElementById("roleSelection").classList.add("hidden");
+  document.getElementById("brokerSection").classList.remove("hidden");
+}
+
+function showPublic() {
+  document.getElementById("roleSelection").classList.add("hidden");
+  document.getElementById("publicSection").classList.remove("hidden");
+  displayOffers();
+}
+
+function goBack() {
+  document.getElementById("brokerSection").classList.add("hidden");
+  document.getElementById("publicSection").classList.add("hidden");
+  document.getElementById("roleSelection").classList.remove("hidden");
+}
+
+function addOffer() {
+
+  let shopName = document.getElementById("shopName").value;
+  let website = document.getElementById("website").value;
+  let contact = document.getElementById("contact").value;
+  let email = document.getElementById("email").value;
+  let location = document.getElementById("location").value;
+  let offer = document.getElementById("offer").value;
+  let startDate = document.getElementById("startDate").value;
+  let endDate = document.getElementById("endDate").value;
+
+  if (!shopName || !contact || !offer || !startDate || !endDate) {
+    alert("Please fill required fields!");
+    return;
+  }
+
+  let offerData = {
+    shopName,
+    website,
+    contact,
+    email,
+    location,
+    offer,
+    startDate,
+    endDate
+  };
+
+  offers.push(offerData);
+
+  alert("Offer Published Successfully!");
+
+  document.getElementById("brokerSection").reset;
+
+  goBack();
+}
+
+function displayOffers() {
+
+  let list = document.getElementById("offersList");
+  list.innerHTML = "";
+
+  offers.forEach(o => {
+
+    let card = `
+      <div class="card">
+        <h4>${o.shopName}</h4>
+        <p><b>Offer:</b> ${o.offer}</p>
+        <p><b>Valid:</b> ${o.startDate} to ${o.endDate}</p>
+        <p><b>Location:</b> ${o.location}</p>
+        <p><b>Contact:</b> ${o.contact}</p>
+      </div>
+    `;
+
+    list.innerHTML += card;
+
+  });
+}
+
+</script>
+
+</body>
+</html>
